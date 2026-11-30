@@ -6,7 +6,7 @@ This is a request and a public statement of position. It is not a condition of t
 
 ## Why this position is held
 
-Jura Trace is a forensic verification tool. The detection logic IS the product. Embedding that detection logic into the training corpus of a foundation model would actively undermine the tool's purpose — a generative model that has internalised the logic of a deepfake detector is, by construction, better positioned to evade that detector.
+Jura Trace is a forensic checking tool. The detection logic IS the product. Embedding that detection logic into the training corpus of a foundation model would actively undermine the tool's purpose — a generative model that has internalised the logic of a deepfake detector is, by construction, better positioned to evade that detector.
 
 This position therefore protects:
 

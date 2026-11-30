@@ -1,6 +1,6 @@
 # Jura Trace — Downloads
 
-Official downloads for **Jura Trace**, a local-first forensic media verification tool published by Jura Labs Community Interest Company (UK, Companies House 17117467).
+Official downloads for **Jura Trace**, a desktop app that checks photos on your own laptop, without uploading them, published by Jura Labs Community Interest Company (UK, Companies House 17117467).
 
 [![Latest release](https://img.shields.io/github/v/release/Jura-Labs/jura-trace?include_prereleases&label=latest)](https://github.com/Jura-Labs/jura-trace/releases/latest)
 [![Licence: AGPL-3.0-or-later](https://img.shields.io/badge/licence-AGPL--3.0--or--later-5A85B5)](LICENSE)
@@ -63,15 +63,13 @@ If you are evaluating Jura Trace for editorial coverage, a funding decision, or 
 
 **Wider documentation.** A public wiki mirror of the in-app help is live now at [github.com/Jura-Labs/jura-trace/wiki](https://github.com/Jura-Labs/jura-trace/wiki). Includes the full Methodology page, Format Support matrix, and Glossary.
 
-**Try it.** Installers in the [Releases](https://github.com/Jura-Labs/jura-trace/releases) tab on this repository are signed (Apple Developer ID for macOS, Azure Trusted Signing for Windows) and run without further setup. Verification works fully offline.
+**Try it.** Installers in the [Releases](https://github.com/Jura-Labs/jura-trace/releases) tab on this repository are signed (Apple Developer ID for macOS, Azure Trusted Signing for Windows) and run without further setup.
 
 ## Licence
 
-**AGPL-3.0-or-later.** Free and open-source for anyone, including commercial use that complies with the AGPL's network-use clause and copyleft terms. See [`LICENSE`](LICENSE) for the full text.
+**AGPL-3.0-or-later.** Free and open source for anyone, on the AGPL's terms. See [`LICENSE`](LICENSE) for the full text.
 
 The project switched to AGPL-3.0-or-later on 2026-05-06. Earlier releases were published under PolyForm Noncommercial 1.0.0; rc.21 onwards are AGPL-3.0-or-later.
-
-A commercial licence is available for use cases that cannot operate under the AGPL (for example, integration into closed-source products, internal modified deployments, or cases requiring contractual indemnification). Contact `licensing@juralabs.org`.
 
 ## Source code
 
@@ -83,21 +81,19 @@ The earlier public snapshot at codeberg.org/jura-labs/jura-trace is frozen at v1
 
 ## On the use of Generative AI in this codebase
 
-Jura Trace is developed by a sole maintainer (Paul Griffiths),  Anthropic Claude has been used as a coding and documentation assistant, structured around the guidelines below: 
+Jura Trace is developed by one maintainer (Paul Griffiths) with Anthropic's Claude as a coding and documentation assistant. Much of the code, tests and documentation is first drafted with Claude. Work drafted with it is marked in the source history, either by a `Co-Authored-By: Claude` line or by the `claude-trace` author name. Older commits are not marked consistently.
 
-**Architecture and design decisions are human-led.** Architectural choices (the four-layer Tauri / Rust / Python sidecar / SvelteKit structure, the Sovereign vs Conformant signing-mode split, the trust-score weighting, the local-first guarantee, the detector lineup, the licence and CIC framing) are made by the developer. 
+**Decisions are the maintainer's.** Architecture (the Tauri / Rust / Python sidecar / SvelteKit structure, the signing modes, the trust-score weighting, the local-first design, which checks ship, the licence) is decided by the maintainer. AI may be consulted on trade-offs but does not decide.
 
-**Tests are managed by the maintaner.** The Rust library tests, Rust API integration tests, Python sidecar tests, Playwright end-to-end tests, and Vitest component tests are authored and reviewed by the developer. AI is not used for test sign-off, coverage decisions, or detector threshold setting.
+**Everything is reviewed before it lands.** Nothing reaches `main` without the maintainer's review, and CI must pass.
 
-**Sources are human-verified.** Calibration figures, per-generator recall tables, vendor specification references, trust-list certificate fingerprints, conformance-programme record identifiers, and academic citations are checked against primary sources by the maintainer. 
+**Tests and thresholds.** Tests are often drafted with AI. The maintainer decides what must be tested, reviews each test and signs off the results. Detector thresholds and calibration are set by the maintainer, not by AI.
 
-**Code generation is AI-assisted, human-reviewed.** Boilerplate, error-handling patterns, accessibility fixes, and refactoring are sometimes drafted with AI assistance and then reviewed, edited, and integrated by the maintainer. Generated code is treated as a draft. Nothing reaches `main` without human review.
+**Sources are checked by a person.** Calibration figures, recall tables, specification references, trust-list fingerprints, conformance record identifiers and citations are checked against primary sources by the maintainer.
 
-**Documentation is AI-assisted, human-edited.** README sections, in-source comments, user-facing guides, and changelog entries frequently begin as AI drafts and are edited for accuracy by the maintainer.
+**Security-sensitive code** (signing, key handling, network boundaries, file-system access, IPC permissions, certificate handling, trust evaluation) gets explicit human review however it was drafted.
 
-**Security-sensitive code** (signing, key handling, network boundaries, file-system access, IPC permissions, certificate handling, trust evaluation) receives explicit human review regardless of how it was drafted.
-
-**Forensic verdicts** (the runtime detection output users see) are produced by the deployed detectors; the final conclusion, scoring, forensic detectors are not aided by AI. 
+**Results** shown to users come from the shipped detectors and thresholds set by a person. No large language model is in the result. See [GENAI_USE_POLICY.md](GENAI_USE_POLICY.md).
 
 
 ## About
@@ -106,6 +102,6 @@ Jura Trace is developed by a sole maintainer (Paul Griffiths),  Anthropic Claude
 - **Licence:** [AGPL-3.0-or-later](LICENSE).
 - **Source code:** [github.com/Jura-Labs/jura-trace-dev](https://github.com/Jura-Labs/jura-trace-dev).
 - **Security:** see [SECURITY.md](SECURITY.md) for vulnerability disclosure.
-- **Commercial licensing:** `hello@juralabs.org`.
+- **Contact:** `hello@juralabs.org`.
 
 Copyright © 2025-2026 Paul Griffiths, published by Jura Labs CIC under perpetual royalty-free licence.

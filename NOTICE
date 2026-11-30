@@ -33,16 +33,6 @@ part, as training data for machine learning models or AI systems without
 first obtaining written permission. See TRAINING.md for why, and for how to
 ask.
 
-Commercial licensing
---------------------
-
-A parallel commercial licence is available for use cases that cannot operate
-under the AGPL's network-use clause or copyleft terms (for example,
-integration into closed-source products, internal modified deployments
-without source release, or cases requiring contractual indemnification beyond
-what the AGPL provides). The full process is documented in COMMERCIAL.md.
-Commercial licensing enquiries: licensing@juralabs.org.
-
 ================================================================================
 THIRD-PARTY ACKNOWLEDGEMENTS
 ================================================================================

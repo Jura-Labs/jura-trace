@@ -262,14 +262,6 @@ In **Settings → Network Access** you'll see two options:
 
 Content Credentials are verified the same way in both modes. Jura Trace does not contact certificate authorities for revocation checks (OCSP/CRL) and does not fetch remote manifests, so switching mode does not change a trust result.
 
-### What about Ollama / LLaVA / Qwen?
-
-Optional. Jura Trace works fully without them. They power two add-on features:
-- LLaVA (vision LLM) — generates plain-English image descriptions in the verify L3 panel
-- Qwen2.5 (text LLM) — powers the experimental claim verification feature
-
-If Ollama is installed and running on its default port (11434), Jura Trace detects it automatically. See **Help → Settings → Ollama AI Features** in-app.
-
 ### My Pixel image shows "Concern" even though it's a real photo!
 
 This is **expected** for **Pixel Zoom Enhance** photos. They use AI to add detail — Pixel itself declares this in the Content Credentials as `compositeWithTrainedAlgorithmicMedia`. Jura Trace honours that declaration and caps trust at 55% (yellow / "Mixed signals"). If you take a normal Pixel photo (no Zoom Enhance, no Magic Editor), trust should land in the green.

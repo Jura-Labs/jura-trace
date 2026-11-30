@@ -53,7 +53,7 @@ In scope:
 
 Out of scope:
 - Self-hosted modifications
-- Issues caused by third-party software the user has installed (Ollama, custom models, etc.)
+- Issues caused by third-party software the user has installed (custom models, etc.)
 - Vulnerabilities in upstream dependencies that have already been disclosed and have a public CVE — please report those upstream
 
 ## Safe Harbour
