@@ -16,7 +16,7 @@ Jura Trace is a Validator-Conformant C2PA application (recordId `019d8d83-ed1c-7
 
 Jura Trace signs content in two distinct, user-selectable modes that occupy different points on the trust-versus-control axis.
 
-**Sovereign mode** generates a per-installation local Certificate Authority on first launch. Every asset the user signs in Sovereign mode is signed by a certificate this CA issued. This certificate is not on any public trust list. Verifiers see a "self-signed" or "unknown issuer" disclosure but the cryptographic chain is intact. Sovereign mode is the offline-first default: it makes no network calls, depends on no external infrastructure, and works on an air-gapped machine. The journalistic and human-rights documentation use cases that drove this design need verifiable provenance even when the operator does not want, or cannot achieve, listing on an industry trust list.
+**Sovereign mode** generates a per-installation local Certificate Authority on first launch. Every asset the user signs in Sovereign mode is signed by a certificate this CA issued. This certificate is not on any public trust list. Verifiers see a "self-signed" or "unknown issuer" disclosure but the cryptographic chain is intact. Sovereign mode is the local-first default: its certificate authority is created on the user's own machine, with no external certificate authority. Signing sends a hash derived from the file, never the file itself, to a timestamp server so the signature carries a trusted time. The journalistic and human-rights documentation use cases that drove this design need verifiable provenance even when the operator does not want, or cannot achieve, listing on an industry trust list.
 
 **Conformant mode** signs with a trust-listed certificate issued by a public CA. Verifiers on Adobe, Microsoft, Google, Truepic, and other trust-list participants will resolve the chain to a recognised issuer. Conformant mode is intended for organisations whose work is consumed by news desks, picture agencies, and content platforms that already participate in the C2PA ecosystem. It is feature-flagged off in v1.0 pending publisher onboarding, and planned for re-enablement in a later release.
 
@@ -103,10 +103,10 @@ Specific anchors:
 
 ## 5. Contact
 
-- **Press, partnership, commercial, licensing enquiries:** `hello@juralabs.org`
+- **Press, partnership and licensing enquiries:** `hello@juralabs.org`
 - **Security disclosure:** `security@juralabs.org`
 - **General website:** <https://juralabs.org>
 
 ---
 
-*Jura Labs is a UK Community Interest Company (Companies House 17117467), an asset-locked non-profit. Surplus from any commercial licensing is reinvested in mission delivery.*
+*Jura Labs is a UK Community Interest Company (Companies House 17117467), an asset-locked non-profit.*

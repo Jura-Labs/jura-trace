@@ -1,7 +1,7 @@
 # Contributing to Jura Trace
 
 Thank you for your interest in contributing to Jura Trace, a local-first
-desktop application for forensic media verification, published as
+desktop application that checks photos on your own laptop, published as
 public-interest infrastructure by Jura Labs Community Interest Company.
 
 This repository (`Jura-Labs/jura-trace` on GitHub) is the public
@@ -78,32 +78,22 @@ For documentation contributions:
 
 ## Licensing of contributions
 
-Jura Trace is dual-licensed: AGPL-3.0-or-later for the open-source
-community, with a parallel commercial-licence path for use cases that cannot
-operate under copyleft terms (see `COMMERCIAL.md`).
-
-By submitting a contribution to this repository, you confirm that:
+Jura Trace is licensed under AGPL-3.0-or-later. By submitting a contribution
+to this repository, you confirm that:
 
 1. You wrote the contribution yourself, or you have permission from the
    original author to submit it.
-2. You grant the copyright holder (Paul Griffiths) a perpetual, worldwide,
-   non-exclusive, royalty-free, irrevocable licence to use, reproduce,
-   modify, prepare derivative works of, publicly display, publicly perform,
-   sublicense, and distribute your contribution and any derivative works.
-3. You retain copyright in your contribution; the licence above is a grant,
-   not an assignment.
-4. The grant includes the right to relicense your contribution under any
-   future open-source licence and the right to license it commercially as
-   part of the dual-licensing model.
+2. You license it under AGPL-3.0-or-later, the same licence as the rest of
+   Jura Trace.
 
-The full contributor licence agreement is documented in the canonical source
-repository at `codeberg.org/jura-labs/jura-trace` from 22 June 2026.
+You keep the copyright in your contribution. There is no separate agreement
+to sign.
 
 ## Contact
 
 | Purpose | Email |
 |---|---|
-| General, partnership, commercial, licensing | `hello@juralabs.org` |
+| General, partnership, licensing | `hello@juralabs.org` |
 | Security disclosure | `security@juralabs.org` |
 | Press and media | `press@juralabs.org` (from 2026-06-15) |
 
