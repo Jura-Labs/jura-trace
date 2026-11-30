@@ -104,4 +104,4 @@ Jura Trace is developed by one maintainer (Paul Griffiths) with Anthropic's Clau
 - **Security:** see [SECURITY.md](SECURITY.md) for vulnerability disclosure.
 - **Contact:** `hello@juralabs.org`.
 
-Copyright © 2025-2026 Paul Griffiths, published by Jura Labs CIC under perpetual royalty-free licence.
+Copyright © 2025-2026 Paul Griffiths. Published by Jura Labs CIC with the copyright holder's permission.
