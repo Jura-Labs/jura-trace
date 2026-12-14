@@ -21,9 +21,9 @@ Official downloads for **Jura Trace**, a desktop app that checks photos on your 
 
 Jura Trace examines images and reports what it finds. Honestly, and without certainty where none exists. Everything runs on your device.
 
-- **12 forensic detectors**, covering Error Level Analysis, noise, copy-move, deepfake (GBM v4 plus UnivFD v10onnx ensemble), JPEG ghost, segmented ELA, colour temperature, CLIP zero-shot AI detection, and EXIF anomaly with XMP AI-provenance detection. Three (NPR, shadow consistency, splice boundary) are on-demand investigation tools. The other nine run automatically in Deep mode on a JPEG; ELA, JPEG ghost and segmented ELA need a JPEG, so other formats get fewer. The default Standard mode runs four of them (EXIF anomaly, ELA, deepfake and CLIP) plus the C2PA check. C2PA provenance reading is counted separately, as reading a manifest is not forensics.
+- **15 forensic checks**, 14 for images and 1 for PDFs: camera metadata, error level analysis, noise, copy-move, the AI image check (GBM v4 with the B2 probe), JPEG ghost, regional ELA, colour temperature, DCT and Fourier run in a Deep check; neighbouring pixels, shadow consistency and splice boundary can be started from a Deep result; a PDF gets its own details check. Quick runs camera metadata, ELA and the two AI checks. Content Credentials and the watermark lookup are counted apart. [Full list](https://github.com/Jura-Labs/jura-trace-dev/blob/main/docs/forensic-checks.md).
 - **C2PA Validator-Conformant** since 6 May 2026, publicly listed on the [C2PA Conforming Products List](https://spec.c2pa.org/conformance-explorer/) from 31 May 2026. Record identifier `019d8d83-ed1c-787c-920c-8fad67b55cbe`, spec version 2.2, image formats JPEG / PNG / TIFF / WebP. The first UK validator on that list, and the only Community Interest Company on it. Full L1 to L4 progressive disclosure aligned with the C2PA UX Recommendations v1.4. Trust-list aware (Adobe, Microsoft, Google, Truepic and others).
-- **Local-first.** No cloud, no accounts, no telemetry. The network mode in Settings controls two optional outbound calls, the automatic update check and a historical weather lookup. Content Credentials are verified identically in both modes. Revocation checking (OCSP/CRL) and remote manifest fetching are not implemented.
+- **Local-first.** No cloud, no accounts, no telemetry. Checks run on your computer and your images are not uploaded to Jura Labs. In Enhanced mode (the default) Jura Trace may connect for: the daily update check (which sends the operating system, install type and version, nothing else), a historical weather lookup, Content Credentials stored online that a file points to, Watched Locations you add, and a trusted timestamp when you sign. Standard mode, in Settings, turns these off, except that signing asks once about the timestamp. Reverse image search runs only with your own Google key and only after you confirm each image. Settings lists every connection the app has made. Jura Trace does not check certificate revocation (OCSP/CRL).
 - **Cross-platform.** macOS (Apple Silicon), Windows (x64) and Linux (x86_64) are shipping.
 
 ## Download
@@ -43,9 +43,13 @@ Step-by-step install and first-verification walkthrough: **[GETTING_STARTED.md](
 
 ## Releases
 
-v1.2.0 was published on 20 October 2026 and is the current public release.
-It adds the `jura` command line, a local REST API, the Verification Record
-and a Linux server download. The
+v1.3.0 was released on 13 December 2026 and is the current public release.
+It brings a new AI image check (the B2 probe, combined with the GBM v4
+classifier) with fewer false alarms on real photographs, a learned check
+that sets the AI checks aside for scans and screenshots, clearer wording and
+menus, and the Examination Record. Its test results are in the model cards
+attached to the release. v1.2.0 (20 October 2026) added the `jura` command
+line, a local REST API, the Verification Record and a Linux server download. The
 [Releases](https://github.com/Jura-Labs/jura-trace/releases) page on this
 repository is the record of what has shipped.
 
@@ -53,7 +57,7 @@ repository is the record of what has shipped.
 
 If you are evaluating Jura Trace for editorial coverage, a funding decision, or a partnership conversation, the following resources are the right starting points.
 
-**Read the methodology before you write.** A two-page technical overview of the C2PA implementation (dual signing modes, trust-list awareness, manifest spec compliance) and the forensic methodology (twelve detectors, trust-score algorithm, model performance, known limitations) is published at **[docs/methodology.md](docs/methodology.md)**. Every quantitative claim is anchored to a specific file in the source tree, reproducible under the AGPL.
+**Read the methodology before you write.** A two-page technical overview of the C2PA implementation and the forensic methodology (the 15 forensic checks, how a check is scored, model results and known limits) is published at **[docs/methodology.md](docs/methodology.md)**. Each check is described in [The forensic checks in Jura Trace 1.3](https://github.com/Jura-Labs/jura-trace-dev/blob/main/docs/forensic-checks.md), and the score in [How Jura Trace 1.3 scores a check](https://github.com/Jura-Labs/jura-trace-dev/blob/main/docs/scoring.md). Every quantitative claim is anchored to a specific file in the source tree, reproducible under the AGPL.
 
 **Verifiable conformance status.** Validator-Conformant on the public [C2PA Conforming Products List](https://spec.c2pa.org/conformance-explorer/) since 2026-05-31. Record identifier `019d8d83-ed1c-787c-920c-8fad67b55cbe`, spec version 2.2, JPEG / PNG / TIFF / WebP. The first UK validator on that list, the only Community Interest Company on it, and the tenth validator worldwide by conformance date. Content Authenticity Initiative member from 2026-05-28.
 
