@@ -110,20 +110,18 @@ Image verification works out of the box. Video and audio require FFmpeg:
 When Jura Trace starts for the first time:
 
 - A small one-time setup runs (~5 seconds) — initialising the local database and starting the analysis service
-- The app opens to the **Home** screen
+- The app opens to the **Dashboard** screen
 - The top of the screen shows your activity counters (all zeroes on first run) and a **"Welcome to Jura Trace"** card with a button to start verifying
 
 You don't need to log in or create an account. There isn't one.
 
 **Quick orientation**
 
-| Menu item | What it does |
+| Top-nav tab | What it does |
 |---|---|
-| **Home** | Activity overview, analysis service status |
-| **Check** | Drag in an image or document → see what Jura Trace finds |
-| **Protect** | Add Content Credentials to your own files |
-| **History** | Your past checks and Watched Locations |
-| **Settings** | Network mode, optional add-ons, data location |
+| **Dashboard** | Activity overview, sidecar service status |
+| **Verify** | Drag in an image, video or document → see what Jura Trace finds |
+| **Settings** | Network mode, optional AI add-ons, data location |
 | **Help** | In-app documentation, methodology, FAQ |
 
 ---
@@ -154,10 +152,10 @@ https://opensource.contentauthenticity.org/docs/manifest/examples/CAICAI.jpg
 
 Right-click → Save as. Download it to your Desktop.
 
-### Step B — Check it in Jura Trace
+### Step B — Verify it in Jura Trace
 
 1. Open **Jura Trace**
-2. Click **Check** in the menu
+2. Click the **Verify** tab in the top nav
 3. **Drag the downloaded image** onto the upload area in the centre of the page (or click to browse)
 4. Wait ~5–15 seconds while the analysis runs
 
@@ -205,11 +203,11 @@ Most images on the web don't have Content Credentials — they're just JPEGs. Ju
 ### Try this
 
 1. Find any **AI-generated image without Content Credentials** — e.g. a Stable Diffusion or Midjourney output, or any image you can find on Reddit's r/midjourney
-2. Drag it onto the **Check** page
+2. Drag it into the **Verify** tab
 3. Open the **"Is this AI-generated?"** card
 
 You should see signals from:
-- **AI image check** (the GBM v4 classifier combined with the B2 AI image probe, from v1.3.0)
+- **Deepfake classifier** (GBM ensemble + UnivFD CLIP probe)
 - **CLIP zero-shot AI/authentic detector** (if enabled)
 - **EXIF anomaly** detector (looks for AI-pipeline traces in metadata)
 - **JPEG ghost** (looks for re-compression artefacts that suggest editing)
@@ -259,10 +257,10 @@ The forensic detectors do real CPU work, especially the deepfake classifier and 
 ### What is "Network mode"?
 
 In **Settings → Network Access** you'll see two options:
-- **Enhanced (default)**: allows the automatic update check (once a day at startup), the historical weather lookup used by one detector, Content Credentials stored online that a file points to, Watched Locations and a trusted timestamp when you sign.
-- **Standard**: turns those off. Signing asks once whether to add a timestamp.
+- **Enhanced (default)**: allows the automatic update check, once a day at startup, and the historical weather lookup used by one detector.
+- **Standard**: turns both of those off.
 
-Content Credentials inside a file are read the same way in both modes. A file whose credentials are stored online is shown as not read in Standard mode, so its result can differ between modes. Reverse image search is a separate choice: it needs your own Google key and asks before each image is sent. Jura Trace does not contact certificate authorities for revocation checks (OCSP/CRL). Settings lists every connection the app has made.
+Content Credentials are verified the same way in both modes. Jura Trace does not contact certificate authorities for revocation checks (OCSP/CRL) and does not fetch remote manifests, so switching mode does not change a trust result.
 
 ### My Pixel image shows "Concern" even though it's a real photo!
 
