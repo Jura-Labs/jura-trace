@@ -35,12 +35,12 @@ We follow a **coordinated disclosure** process:
 
 ## Supported Versions
 
-Jura Trace is in a release-candidate phase. The currently supported version is the **latest published release** in this repository. Older release candidates are not patched.
+The supported version is the **latest published release** in this repository (v1.3.0 at the time of writing). Fixes ship in a new release; older releases and release candidates are not patched.
 
 | Version            | Supported          |
 | ------------------ | ------------------ |
 | Latest release     | :white_check_mark: |
-| Older release candidates | :x:           |
+| Older releases and release candidates | :x: |
 
 ## Scope
 

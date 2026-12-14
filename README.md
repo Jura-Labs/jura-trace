@@ -21,9 +21,9 @@ Official downloads for **Jura Trace**, a desktop app that checks photos on your 
 
 Jura Trace examines images and reports what it finds. Honestly, and without certainty where none exists. Everything runs on your device.
 
-- **12 forensic detectors**, covering Error Level Analysis, noise, copy-move, deepfake (GBM v4 plus UnivFD v10onnx ensemble), JPEG ghost, segmented ELA, colour temperature, CLIP zero-shot AI detection, and EXIF anomaly with XMP AI-provenance detection. Three (NPR, shadow consistency, splice boundary) are on-demand investigation tools. The other nine run automatically in Deep mode on a JPEG; ELA, JPEG ghost and segmented ELA need a JPEG, so other formats get fewer. The default Standard mode runs four of them (EXIF anomaly, ELA, deepfake and CLIP) plus the C2PA check. C2PA provenance reading is counted separately, as reading a manifest is not forensics.
+- **12 forensic detectors**, covering Error Level Analysis, noise, copy-move, deepfake (GBM v4 combined with the B2 AI image probe from v1.3.0), JPEG ghost, segmented ELA, colour temperature, CLIP zero-shot AI detection, and EXIF anomaly with XMP AI-provenance detection. Three (NPR, shadow consistency, splice boundary) are on-demand investigation tools. The other nine run automatically in Deep mode on a JPEG; ELA, JPEG ghost and segmented ELA need a JPEG, so other formats get fewer. The default Standard mode runs four of them (EXIF anomaly, ELA, deepfake and CLIP) plus the C2PA check. C2PA provenance reading is counted separately, as reading a manifest is not forensics. From v1.3.0 a watermark check (TrustMark) also runs in Standard and Deep mode; it never changes the score.
 - **C2PA Validator-Conformant** since 6 May 2026, publicly listed on the [C2PA Conforming Products List](https://spec.c2pa.org/conformance-explorer/) from 31 May 2026. Record identifier `019d8d83-ed1c-787c-920c-8fad67b55cbe`, spec version 2.2, image formats JPEG / PNG / TIFF / WebP. The first UK validator on that list, and the only Community Interest Company on it. Full L1 to L4 progressive disclosure aligned with the C2PA UX Recommendations v1.4. Trust-list aware (Adobe, Microsoft, Google, Truepic and others).
-- **Local-first.** No cloud, no accounts, no telemetry. The network mode in Settings controls two optional outbound calls, the automatic update check and a historical weather lookup. Content Credentials are verified identically in both modes. Revocation checking (OCSP/CRL) and remote manifest fetching are not implemented.
+- **Local-first.** No cloud, no accounts, no telemetry. Checks run on your computer and your images are not uploaded to Jura Labs. In Enhanced mode (the default) Jura Trace may connect for: the daily update check (which sends the operating system, install type and version, nothing else), a historical weather lookup, Content Credentials stored online that a file points to, Watched Locations you add, and a trusted timestamp when you sign. Standard mode, in Settings, turns these off, except that signing asks once about the timestamp. Reverse image search runs only with your own Google key and only after you confirm each image. Settings lists every connection the app has made. Jura Trace does not check certificate revocation (OCSP/CRL).
 - **Cross-platform.** macOS (Apple Silicon), Windows (x64) and Linux (x86_64) are shipping.
 
 ## Download
@@ -43,9 +43,13 @@ Step-by-step install and first-verification walkthrough: **[GETTING_STARTED.md](
 
 ## Releases
 
-v1.2.0 was published on 20 October 2026 and is the current public release.
-It adds the `jura` command line, a local REST API, the Verification Record
-and a Linux server download. The
+v1.3.0 was released on 13 December 2026 and is the current public release.
+It brings a new AI image check (the B2 probe, combined with the GBM v4
+classifier) with fewer false alarms on real photographs, a learned check
+that sets the AI checks aside for scans and screenshots, clearer wording and
+menus, and the Examination Record. Its test results are in the model cards
+attached to the release. v1.2.0 (20 October 2026) added the `jura` command
+line, a local REST API, the Verification Record and a Linux server download. The
 [Releases](https://github.com/Jura-Labs/jura-trace/releases) page on this
 repository is the record of what has shipped.
 
